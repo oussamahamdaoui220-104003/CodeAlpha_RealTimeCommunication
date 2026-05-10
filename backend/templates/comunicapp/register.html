@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Register — Communica{% endblock %}
+{% block content %}
+<div class="auth-bg">
+  <div class="auth-wrap">
+    <div class="auth-brand">
+      <div class="auth-logo">C</div>
+      <span class="auth-name">Communica</span>
+    </div>
+    <div class="auth-card">
+      <div class="auth-tabs">
+        <a href="{% url 'login' %}" class="auth-tab">Sign in</a>
+        <a href="{% url 'register' %}" class="auth-tab active">Register</a>
+      </div>
+      <form method="post" class="auth-form">
+        {% csrf_token %}
+        <h2>Create account</h2>
+        <p class="auth-sub">Join your team's workspace</p>
+        {% if error %}<div class="auth-error">{{ error }}</div>{% endif %}
+        <div class="field">
+          <label>Full name</label>
+          <input type="text" name="first_name" placeholder="Jane Smith"/>
+        </div>
+        <div class="field">
+          <label>Username</label>
+          <input type="text" name="username" placeholder="jane_smith" required/>
+        </div>
+        <div class="field">
+          <label>Email</label>
+          <input type="email" name="email" placeholder="jane@example.com"/>
+        </div>
+        <div class="field">
+          <label>Password</label>
+          <input type="password" name="password" placeholder="At least 8 characters" required/>
+        </div>
+        <button type="submit" class="btn-primary">Create account</button>
+      </form>
+    </div>
+    <p class="auth-footer">CodeAlpha Internship · Task 4</p>
+  </div>
+</div>
+{% endblock %}

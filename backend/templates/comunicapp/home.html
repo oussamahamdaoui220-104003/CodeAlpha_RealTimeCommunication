@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Home — Communica{% endblock %}
+{% block content %}
+<div class="app-layout">
+  <aside class="sidebar">
+    <div class="sb-top">
+      <div class="sb-brand">
+        <div class="sb-logo">C</div>
+        <span class="sb-name">Communica</span>
+      </div>
+    </div>
+    <div class="sb-section">Rooms</div>
+    <div class="sb-rooms" id="rooms-list">
+      {% for room in rooms %}
+      <a href="{% url 'room' room.id %}" class="sb-room">
+        <div class="sb-room-icon">#</div>
+        <div class="sb-room-info">
+          <span class="sb-room-name">{{ room.name }}</span>
+          <span class="sb-room-meta">{{ room.get_participant_count }} members</span>
+        </div>
+        {% if room.room_type == 'private' %}
+        <span class="sb-room-lock">🔒</span>
+        {% endif %}
+      </a>
+      {% empty %}
+      <p class="sb-empty">No rooms yet. Create one!</p>
+      {% endfor %}
+    </div>
+    <div class="sb-bottom">
+      <div class="sb-user">
+        <div class="avatar" style="background:{{ request.user.profile.avatar_color|default:'#6c63ff' }}">
+          {{ request.user.profile.get_initials|default:request.user.username|slice:":2"|upper }}
+        </div>
+        <div class="sb-user-info">
+          <span class="sb-user-name">{{ request.user.username }}</span>
+          <span class="sb-user-status">● Online</span>
+        </div>
+      </div>
+      <a href="{% url 'logout' %}" class="sb-logout">Sign out</a>
+    </div>
+  </aside>
+
+  <main class="main-content home-main">
+    <div class="home-hero">
+      <h1>Welcome, {{ request.user.first_name|default:request.user.username }}!</h1>
+      <p>Join a room or create a new one to start collaborating</p>
+    </div>
+
+    <div class="home-actions">
+      <form method="post" action="{% url 'create_room' %}" class="create-room-form">
+        {% csrf_token %}
+        <div class="create-room-inputs">
+          <input type="text" name="name" placeholder="New room name..." required/>
+          <select name="room_type">
+            <option value="public">Public</option>
+            <option value="private">Private</option>
+          </select>
+          <button type="submit" class="btn-primary">Create Room</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="rooms-grid">
+      {% for room in rooms %}
+      <a href="{% url 'room' room.id %}" class="room-card">
+        <div class="room-card-icon">#</div>
+        <div class="room-card-body">
+          <h3>{{ room.name }}</h3>
+          <p>{{ room.get_participant_count }} participants · {{ room.room_type }}</p>
+        </div>
+        <div class="room-card-arrow">→</div>
+      </a>
+      {% empty %}
+      <div class="rooms-empty">
+        <p>No rooms yet — create the first one above!</p>
+      </div>
+      {% endfor %}
+    </div>
+  </main>
+</div>
+{% endblock %}

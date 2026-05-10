@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Sign In — Communica{% endblock %}
+{% block content %}
+<div class="auth-bg">
+  <div class="auth-wrap">
+    <div class="auth-brand">
+      <div class="auth-logo">C</div>
+      <span class="auth-name">Communica</span>
+    </div>
+    <div class="auth-card">
+      <div class="auth-tabs">
+        <a href="{% url 'login' %}" class="auth-tab active">Sign in</a>
+        <a href="{% url 'register' %}" class="auth-tab">Register</a>
+      </div>
+      <form method="post" class="auth-form">
+        {% csrf_token %}
+        <h2>Welcome back</h2>
+        <p class="auth-sub">Sign in to your workspace</p>
+        {% if error %}<div class="auth-error">{{ error }}</div>{% endif %}
+        <div class="field">
+          <label>Username</label>
+          <input type="text" name="username" placeholder="your_username" required autofocus/>
+        </div>
+        <div class="field">
+          <label>Password</label>
+          <input type="password" name="password" placeholder="••••••••" required/>
+        </div>
+        <button type="submit" class="btn-primary">Sign in</button>
+      </form>
+    </div>
+    <p class="auth-footer">CodeAlpha Internship · Task 4</p>
+  </div>
+</div>
+{% endblock %}
